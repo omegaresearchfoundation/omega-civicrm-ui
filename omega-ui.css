@@ -38,6 +38,23 @@ html:root {
 }
 
 /* ==========================================================
+   OMEGA AFFORM TAB SURFACES
+   Riverlea 6.20 adds a filled, bordered, padded .crm-tab-panel.
+   Omega already supplies its own cards and spacing inside tabs.
+   Restore the neutral wrapper only for existing Omega tab scopes.
+   ========================================================== */
+
+af-tabset.omega-tabs > .crm-tab-panel,
+:is(.omega-record-page, .omega-form-page, .omega-research-home,
+    .omega-scattershot-dashboard, #contact-relationship_tab, #contact-imports,
+    afsearch-evidence-of-trade-and-use-search-v2) af-tabset > .crm-tab-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* ==========================================================
    IMAGE SEARCH AND OPT-IN IMAGE GRIDS
    Existing Images_v2 / Image_Search plus `.omega-image-grid` wrappers.
    Generated/explicit wrappers keep this treatment isolated.
