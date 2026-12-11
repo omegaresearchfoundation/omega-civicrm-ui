@@ -4726,9 +4726,12 @@ a:is(:hover, :focus-visible) {
 #crm-main-content-wrapper:has(> .crm-actions-ribbon #actions a.delete) {
   --omega-summary-delete-display: inline-flex;
 }
+/* SearchKit fetches the row only after its display has measurable dimensions. */
+#crm-main-content-wrapper:has(> .crm-actions-ribbon #actions :is(a.button.edit, a.delete)):has(#contact-summary[aria-hidden="false"] .omega-contact-summary-actions) {
+  --omega-summary-actions-display: block;
+}
 #crm-main-content-wrapper:has(> .crm-actions-ribbon #actions > li > a.button.edit):has(#contact-summary[aria-hidden="false"] .omega-contact-summary-actions a.btn-primary),
 #crm-main-content-wrapper:has(> .crm-actions-ribbon #actions a.delete):has(#contact-summary[aria-hidden="false"] .omega-contact-summary-actions a.btn-danger) {
-  --omega-summary-actions-display: block;
   --omega-summary-actions-space: 3.25rem;
 }
 
@@ -4750,6 +4753,19 @@ a:is(:hover, :focus-visible) {
   padding: 0;
   list-style: none;
 }
+#contact-summary .omega-contact-summary-actions .crm-search-display {
+  min-width: 1px;
+  min-height: 1px;
+}
+#contact-summary .omega-contact-summary-actions ~ .crm-admin-block-context-dropdown {
+  display: none !important;
+}
+#contact-summary .omega-contact-summary-actions .crm-search-col-type-buttons > span {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+}
 #contact-summary .omega-contact-summary-actions a.btn-primary {
   display: var(--omega-summary-update-display, none) !important;
 }
@@ -4767,7 +4783,7 @@ a:is(:hover, :focus-visible) {
 }
 
 @media screen and (min-width: 24rem) {
-  @supports (anchor-name: --omega-contact-name) and (bottom: anchor(bottom)) {
+  @supports (bottom: anchor(bottom)) and (width: anchor-size(width)) {
     #crm-main-content-wrapper:has(#contact-summary .omega-contact-summary-actions) {
       position: relative;
     }
@@ -4780,9 +4796,13 @@ a:is(:hover, :focus-visible) {
       position-anchor: --omega-contact-name;
       right: calc(anchor(right) + 1rem);
       bottom: calc(anchor(bottom) + 0.55rem);
-      width: max-content;
+      width: calc(anchor-size(width) - 2rem);
       max-width: calc(100% - 2rem);
+      pointer-events: none;
       z-index: 1;
+    }
+    #contact-summary .omega-contact-summary-actions a.btn {
+      pointer-events: auto;
     }
   }
 }
