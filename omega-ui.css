@@ -4718,6 +4718,81 @@ a:is(:hover, :focus-visible) {
 
 /* END CONTACT SUMMARY CONTENT */
 
+/* Contact Summary actions. Each configured layout supplies one dedicated row.
+   Only show a replacement when CiviCRM also supplies the native action. */
+#crm-main-content-wrapper:has(> .crm-actions-ribbon #actions > li > a.button.edit) {
+  --omega-summary-update-display: inline-flex;
+}
+#crm-main-content-wrapper:has(> .crm-actions-ribbon #actions a.delete) {
+  --omega-summary-delete-display: inline-flex;
+}
+#crm-main-content-wrapper:has(> .crm-actions-ribbon #actions > li > a.button.edit):has(#contact-summary[aria-hidden="false"] .omega-contact-summary-actions a.btn-primary),
+#crm-main-content-wrapper:has(> .crm-actions-ribbon #actions a.delete):has(#contact-summary[aria-hidden="false"] .omega-contact-summary-actions a.btn-danger) {
+  --omega-summary-actions-display: block;
+  --omega-summary-actions-space: 3.25rem;
+}
+
+#mainTabContainer > #contact-summary > .crm-contact-summary-layout-row:has(.omega-contact-summary-actions) {
+  display: var(--omega-summary-actions-display, none) !important;
+  text-align: end;
+}
+#mainTabContainer > #contact-summary .crm-contact-summary-layout-col > div > .crm-summary-block:has(.omega-contact-summary-actions) {
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none;
+}
+#contact-summary .omega-contact-summary-actions .crm-search-display-list-container {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#contact-summary .omega-contact-summary-actions a.btn-primary {
+  display: var(--omega-summary-update-display, none) !important;
+}
+#contact-summary .omega-contact-summary-actions a.btn-danger {
+  display: var(--omega-summary-delete-display, none) !important;
+}
+#contact-summary .omega-contact-summary-actions a.btn {
+  align-items: center;
+  gap: 0.3em;
+  margin-inline-start: 0.35rem;
+}
+#contact-summary .omega-contact-summary-actions a.btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media screen and (min-width: 24rem) {
+  @supports (anchor-name: --omega-contact-name) and (bottom: anchor(bottom)) {
+    #crm-main-content-wrapper:has(#contact-summary .omega-contact-summary-actions) {
+      position: relative;
+    }
+    #crm-main-content-wrapper:has(#contact-summary .omega-contact-summary-actions) > .crm-summary-contactname-block {
+      anchor-name: --omega-contact-name;
+      padding-block-end: var(--omega-summary-actions-space, 0px);
+    }
+    #mainTabContainer > #contact-summary > .crm-contact-summary-layout-row:has(.omega-contact-summary-actions) {
+      position: absolute;
+      position-anchor: --omega-contact-name;
+      right: calc(anchor(right) + 1rem);
+      bottom: calc(anchor(bottom) + 0.55rem);
+      width: max-content;
+      max-width: calc(100% - 2rem);
+      z-index: 1;
+    }
+  }
+}
+@media print {
+  #mainTabContainer > #contact-summary > .crm-contact-summary-layout-row:has(.omega-contact-summary-actions) {
+    display: none !important;
+  }
+}
+/* End Contact Summary actions. */
+
 /* ==========================================================
    RESEARCH HOME WORKSPACE
    Standalone dashboard at civicrm/research-home.
