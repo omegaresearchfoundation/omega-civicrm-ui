@@ -1774,6 +1774,12 @@ ul.nav.nav-tabs.crm-tab-list[role="tablist"] .badge:empty {
   margin: 0;
 }
 
+/* Recommendations search also renders a native title without crm-page-title. */
+#crm-container:has(afform-recommendations-search .omega-search-page .omega-search-title:not(.ui-dialog *, .modal *))
+> .crm-page-title-wrapper > h1.title:not(.ui-dialog *, .modal *) {
+  display: none !important;
+}
+
 /* A compact search header replaces the disconnected generic page heading. */
 body:has(
   .omega-search-page .omega-search-title:not(.ui-dialog *, .modal *)
